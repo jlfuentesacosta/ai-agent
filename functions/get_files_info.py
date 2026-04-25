@@ -1,5 +1,5 @@
-from google.genai import types
 import os
+from google.genai import types
 
 def get_files_info(working_directory, directory="."):
     try:
@@ -14,11 +14,17 @@ def get_files_info(working_directory, directory="."):
             raise Exception(f'"{target_dir}" is not a directory')
 
 
+        out_str = []
         for el in os.listdir(target_dir):
             joint_el = os.path.join(target_dir, el)
             is_directory = os.path.isdir(joint_el)
             size = os.path.getsize(joint_el)
-            print(f"- {el}: file_size={size} bytes, is_dir={is_directory}")
+            out_str_el = f"- {el}: file_size={size} bytes, is_dir={is_directory}"
+            print(out_str_el)
+            out_str.append(out_str_el)
+
+        return "\n".join(out_str)
+            
 
     except Exception as e:
         print(f"Error: {e}")
@@ -30,8 +36,7 @@ schema_get_files_info = types.FunctionDeclaration(
     description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
     parameters=types.Schema(
         type=types.Type.OBJECT,
-        properties={
-            "directory": types.Schema(
+        properties={"directory": types.Schema(
                 type=types.Type.STRING,
                 description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
             ),

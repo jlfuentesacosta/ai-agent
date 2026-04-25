@@ -1,12 +1,12 @@
 import os
 import subprocess
 import time
+from google.genai import types
 
 def run_python_file(working_directory, file_path, args=None):
     try:
         wd = os.path.abspath(working_directory)
         target_dir = os.path.normpath(os.path.join(wd, file_path))
-        print("Target dir --> ", target_dir)
         within_working_dir = os.path.commonpath([wd, target_dir]) == wd
 
         if not within_working_dir:
@@ -45,3 +45,25 @@ def run_python_file(working_directory, file_path, args=None):
     except Exception as e:
         print(f"Error: executing Python file: {e}")
 
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Use to run python scripts. For example: run main.py, run tests.py, run anything.py, etc",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+                "file_path": types.Schema(
+                    type=types.Type.STRING,
+                    description="Path of the script to run, relative to the working directory.",
+            ),
+                "args": types.Schema(
+                    type=types.Type.ARRAY,
+                    description="Optional list of arguments to pass to the Python script",
+                    items= types.Schema(
+                        type=types.Type.STRING,
+                ),
+            ),
+        },
+        required = ["file_path"],
+    ),
+)
