@@ -32,7 +32,7 @@ def main():
         )
     ]
 
-    max_iter = 5
+    max_iter = 20
     for i in range(max_iter):
         print(f"Going to the iteration number {i+1}")
         response = client.models.generate_content(
